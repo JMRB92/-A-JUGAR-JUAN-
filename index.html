@@ -206,9 +206,130 @@ const moreMemories=parse(`¿Qué combustible se echaba en muchos candiles?|Aceit
 ¿Qué se utilizaba para inflar las ruedas de una bicicleta?|Bomba de aire|Molinillo|Aguja de coser
 ¿Qué máquina se utilizaba para proyectar diapositivas?|Proyector|Tocadiscos|Teléfono`);memories.push(...moreMemories);
 const extraTF=[['El olivo produce aceitunas.',true],['El motor de gasolina necesita combustible.',true],['El radiador sirve para enfriar el motor.',true],['Una llave inglesa sirve para pintar paredes.',false],['Mérida conserva monumentos romanos.',true],['Santiago de Compostela está en Galicia.',true],['La peseta era una moneda española.',true],['El pan se elabora normalmente con harina.',true],['El reloj sirve para medir la temperatura.',false],['La guitarra tiene cuerdas.',true],['El río Guadiana desemboca en el Mediterráneo.',false],['La encina produce bellotas.',true],['Un gato hidráulico sirve para levantar un vehículo.',true],['La batería de un coche almacena energía.',true],['Las ruedas de un coche son cuadradas.',false],['La primavera precede al verano.',true],['El aceite de oliva procede de las uvas.',false],['El caballo tiene cuatro patas.',true],['El martillo sirve para clavar clavos.',true],['El frigorífico se utiliza para calentar la comida.',false],['La Alhambra está en Granada.',true],['La Giralda está en Sevilla.',true],['Los peces respiran normalmente mediante branquias.',true],['El domingo tiene treinta horas.',false],['La brújula permite orientarse.',true],['El queso se elabora habitualmente con leche.',true],['El semáforo rojo indica que hay que detenerse.',true],['Las abejas fabrican cemento.',false],['El telégrafo se utilizó para transmitir mensajes.',true],['El piano tiene pedales en muchos modelos.',true]];trueFalse.push(...extraTF.map(([q,c])=>({q,a:['Verdadero','Falso'],c:c?'Verdadero':'Falso'})));
+const newRosco=parse(`A: Lugar donde se guardan herramientas y mercancías.|Almacén|Anillo|Avión|Abrigo
+B: Instrumento para medir el peso.|Balanza|Botella|Brújula|Bicicleta
+C: Pieza de motores antiguos que mezcla aire y gasolina.|Carburador|Cigüeñal|Cerradura|Cinturón
+D: Pieza que reparte el movimiento entre ruedas motrices.|Diferencial|Distribuidor|Dedal|Depósito
+E: Dispositivo que reduce la velocidad de una máquina mediante rozamiento, en un sistema de transmisión de movimiento no necesariamente frenado. |Embrague|Escalera|Estufa|Espejo
+F: Instrumento de viento que tiene agujeros para los dedos.|Flauta|Fuelle|Faro|Fusible
+G: Recipiente para beber, generalmente con asa y de tamaño grande.|Garrafa|Guitarra|Grúa|Guante
+H: Utensilio para coser que se pasa por el ojo de una aguja.|Hilo|Hacha|Horno|Hueso
+I: Lugar rodeado de agua por todas partes.|Isla|Iglesia|Imán|Invierno
+J: Prenda de punto que cubre el tronco.|Jersey|Jarra|Jabón|Jaula
+K: Unidad de temperatura del Sistema Internacional.|Kelvin|Kilo|Kiwi|Kilómetro
+L: Objeto que se enciende para iluminar.|Lámpara|Lima|Lápiz|Llave
+M: Herramienta que sirve para medir distancias cortas.|Metro|Martillo|Muelle|Molinillo
+N: Aparato doméstico que conserva alimentos fríos.|Nevera|Navaja|Noria|Nube
+Ñ: Contiene Ñ. Prenda de tela que se usa para secarse.|Paño|Vaso|Plato|Cuchara
+O: Recipiente de cocina profundo con asas.|Olla|Ojo|Olivo|Oro
+P: Pieza que se mueve dentro de un cilindro de motor.|Pistón|Parasol|Palanca|Pedal
+Q: Contiene Q. Instrumento de madera con cerdas para limpiar.|Cepillo|Raqueta|Escoba|Peine
+R: Pieza circular que gira alrededor de un eje.|Rueda|Radiador|Reloj|Regla
+S: Asiento individual con respaldo.|Silla|Sierra|Sartén|Sombrero
+T: Instrumento para medir la temperatura.|Termómetro|Tornillo|Taza|Tenazas
+U: Lugar donde se deposita un voto.|Urna|Uva|Uña|Uniforme
+V: Recipiente que sirve para beber agua.|Vaso|Ventana|Volante|Vela
+W: Unidad de potencia cuyo símbolo es W, en inglés.|Watt|Web|Whisky|Wifi
+X: Contiene X. Instrumento musical con láminas que se golpean.|Xilófono|Piano|Tambor|Guitarra
+Y: Embarcación de recreo.|Yate|Yunque|Yema|Yeso
+Z: Hortaliza alargada de color naranja.|Zanahoria|Zapato|Zorro|Zumo`);
+newRosco[4]={q:'E: Peldaños que permiten subir de un piso a otro.',a:['Escalera','Espejo','Estufa','Escoba'],c:'Escalera'};
+newRosco[6]={q:'G: Instrumento de seis cuerdas usado en música española.',a:['Guitarra','Gaita','Garrafa','Grúa'],c:'Guitarra'};
+newRosco[17]={q:'Q: Contiene Q. Lugar donde se venden entradas para un espectáculo.',a:['Taquilla','Billete','Teatro','Estadio'],c:'Taquilla'};
+general.push(...parse(`¿Qué herramienta tiene una boca ajustable para tuercas?|Llave inglesa|Alicates|Sierra|Lima
+¿Qué componente carga la batería cuando funciona el motor?|Alternador|Radiador|Embrague|Filtro
+¿Qué pieza conduce gases quemados hacia el exterior?|Escape|Volante|Pedal|Batería
+¿Qué pieza reduce vibraciones de la suspensión?|Amortiguador|Carburador|Bujía|Depósito
+¿Qué instrumento indica las revoluciones del motor?|Tacómetro|Manómetro|Termómetro|Barómetro
+¿Qué pieza protege el motor de partículas del aire?|Filtro de aire|Embrague|Faro|Volante
+¿Qué herramienta se utiliza para sujetar y doblar alambre?|Alicates|Serrucho|Brocha|Metro
+¿Qué herramienta se usa para alisar metal?|Lima|Pala|Tijera|Martillo
+¿Qué pieza impide fugas entre superficies unidas?|Junta|Engranaje|Muelle|Volante
+¿Qué herramienta permite taladrar una pared?|Taladro|Llave|Serrucho|Cincel
+¿Qué componente contiene el combustible del coche?|Depósito|Radiador|Escape|Alternador
+¿Qué pieza limpia el parabrisas cuando llueve?|Limpiaparabrisas|Retrovisor|Claxon|Faro
+¿Qué vehículo circula por vías de ferrocarril?|Tren|Autobús|Camión|Bicicleta
+¿Qué animal da leche para hacer queso manchego?|Oveja|Gallina|Caballo|Cerdo
+¿Qué ciudad extremeña es capital de la provincia homónima del norte?|Cáceres|Mérida|Plasencia|Trujillo
+¿Qué ciudad española tiene la Sagrada Familia?|Barcelona|Madrid|Sevilla|Vigo
+¿Qué río pasa por Zaragoza?|Ebro|Tajo|Duero|Guadiana
+¿Qué río pasa por Toledo?|Tajo|Ebro|Miño|Segura
+¿Qué ciudad es conocida por la Torre de Hércules?|A Coruña|Mérida|Madrid|Córdoba
+¿Qué mar baña Alicante?|Mediterráneo|Cantábrico|Báltico|Rojo
+¿Qué metal se usa tradicionalmente en cables eléctricos?|Cobre|Plomo|Estaño|Mercurio
+¿Qué oficio fabrica o repara calzado?|Zapatero|Herrero|Panadero|Carpintero
+¿Qué oficio trabaja tradicionalmente el hierro?|Herrero|Sastre|Pastor|Pescador
+¿Qué instrumento mide la presión atmosférica?|Barómetro|Termómetro|Cronómetro|Brújula
+¿Qué árbol produce peras?|Peral|Olivo|Pino|Nogal
+¿Qué árbol produce nueces?|Nogal|Peral|Chopo|Olivo
+¿Qué animal se cría para obtener lana?|Oveja|Pato|Conejo|Cerdo
+¿Qué ave es símbolo habitual de la paz?|Paloma|Cuervo|Gallina|Águila
+¿Qué se obtiene al prensar aceitunas?|Aceite|Vino|Vinagre|Leche
+¿Qué ingrediente principal lleva una tortilla española tradicional?|Patata|Arroz|Pasta|Garbanzos
+¿Qué instrumento musical se toca soplando?|Trompeta|Guitarra|Piano|Tambor
+¿Qué instrumento musical se toca con arco?|Violín|Flauta|Tambor|Acordeón
+¿Qué aparato se usa para aspirar polvo?|Aspiradora|Radio|Televisor|Nevera
+¿Qué parte de una planta absorbe agua del suelo?|Raíz|Flor|Fruto|Semilla
+¿Qué astro ilumina la Tierra durante el día?|Sol|Luna|Venus|Marte
+¿Qué mes tiene normalmente 28 días?|Febrero|Marzo|Junio|Septiembre
+¿Cuántos minutos hay en una hora?|60|30|100|90
+¿Cuántos meses hay en un año?|12|10|7|24
+¿Cuántas unidades hay en una docena?|12|6|20|15
+¿Cuántos céntimos tiene un euro?|100|10|50|1000`));
+proverbs.push(...parse(`Al pan, pan…|Y al vino, vino|Y al agua, agua|Y al queso, queso|Y al arroz, arroz
+Quien mal anda…|Mal acaba|Bien descansa|Mucho corre|Poco duerme
+El tiempo…|Todo lo cura|Todo lo compra|Todo lo pinta|Todo lo esconde
+No hay peor sordo…|Que el que no quiere oír|Que el que no sabe hablar|Que el que llega tarde|Que el que canta mucho
+Donde hubo fuego…|Cenizas quedan|Piedras crecen|Flores nacen|Aguas corren
+Haz bien…|Y no mires a quién|Y guarda el dinero|Y compra el pan|Y cuenta hasta cien
+Cría cuervos…|Y te sacarán los ojos|Y te traerán flores|Y te darán pan|Y te cantarán
+El que algo quiere…|Algo le cuesta|Algo le sobra|Algo le falta|Algo le espera
+A rey muerto…|Rey puesto|Rey dormido|Rey perdido|Rey cansado
+No dejes para mañana…|Lo que puedas hacer hoy|Lo que puedas comprar ayer|Lo que no quieras ver|Lo que ya has hecho
+Una golondrina…|No hace verano|No hace invierno|No canta nunca|No vuela sola
+Hierba mala…|Nunca muere|Siempre florece|Nunca crece|Siempre se seca
+Dios aprieta…|Pero no ahoga|Pero no mira|Pero no duerme|Pero no habla
+El que la sigue…|La consigue|La abandona|La olvida|La esconde
+Con pan y vino…|Se anda el camino|Se compra el molino|Se pierde el camino|Se vende el destino
+Quien fue a Sevilla…|Perdió su silla|Compró una silla|Vendió su casa|Encontró un reloj
+Muerto el perro…|Se acabó la rabia|Se acabó el paseo|Se acabó el verano|Se acabó el camino
+A enemigo que huye…|Puente de plata|Puerta de hierro|Camino de piedra|Vaso de agua
+Más sabe el diablo por viejo…|Que por diablo|Que por sabio|Que por rico|Que por joven
+Cada loco…|Con su tema|Con su sombrero|Con su perro|Con su coche
+A río revuelto…|Ganancia de pescadores|Pérdida de pastores|Alegría de viajeros|Descanso de marineros
+En todas partes…|Cuecen habas|Crecen olivos|Venden pan|Llueve siempre
+Lo bueno, si breve…|Dos veces bueno|Tres veces caro|Una vez malo|Siempre largo
+No es oro…|Todo lo que reluce|Todo lo que pesa|Todo lo que brilla de noche|Todo lo que se vende
+El que parte y reparte…|Se queda con la mejor parte|Se queda sin ninguna|Reparte siempre igual|Pierde todo el dinero
+La unión…|Hace la fuerza|Hace el dinero|Hace el camino|Hace el ruido
+A buen hambre…|No hay mal pan|No hay buen vino|No hay mala mesa|No hay buena fruta
+El que tiene boca…|Se equivoca|Se calla|Se levanta|Se despide
+Dime de qué presumes…|Y te diré de qué careces|Y te diré qué comes|Y te diré dónde vives|Y te diré cuándo vienes
+Quien roba a un ladrón…|Tiene cien años de perdón|Tiene cien años de trabajo|Tiene cien monedas|Tiene cien amigos`));
+memories.push(...parse(`¿Con qué se encendían muchos hornillos antiguos?|Cerillas|Mando a distancia|Pilas|Enchufe
+¿Qué se ponía en el brasero de picón?|Carbón vegetal|Agua|Harina|Aceite
+¿Qué se utilizaba para transportar la leche a casa?|Lechera|Sombrero|Serrucho|Reloj
+¿Qué aparato se manejaba con una manivela para moler café?|Molinillo|Tostadora|Lavadora|Ventilador
+¿Qué se guardaba dentro de una alacena?|Vajilla y alimentos|Neumáticos|Herramientas de soldar|Gasolina
+¿Qué se usaba para lavar ropa a mano?|Tabla de lavar|Tocadiscos|Carburador|Teléfono
+¿Qué llevaba un automóvil para avisar con sonido?|Claxon|Bujía|Radiador|Embrague
+¿Qué elemento usaban muchos coches antiguos para arrancar en frío?|Estárter|Parasol|Maletero|Retrovisor
+¿Qué se empleaba para sellar sobres antiguamente?|Lacre|Aceite|Sal|Arena
+¿Qué se usaba para escuchar discos de música?|Tocadiscos|Telégrafo|Plancha|Máquina de coser
+¿Qué se compraba tradicionalmente en una droguería?|Productos de limpieza|Pescado|Pan|Neumáticos
+¿Qué oficio recorría calles afilando cuchillos?|Afilador|Pescadero|Sastre|Cartero
+¿Qué oficio arreglaba zapatos?|Zapatero|Panadero|Pastor|Molinero
+¿Qué se utilizaba para regar huertos de forma tradicional?|Acequia|Ascensor|Teléfono|Radio
+¿Qué objeto se llevaba para protegerse del sol?|Sombrero|Martillo|Reloj|Tenedor
+¿Qué cantante hizo famosa la canción El emigrante?|Juanito Valderrama|Manolo Escobar|Joselito|Antonio Machín
+¿Qué cantante era conocida como La Faraona?|Lola Flores|Sara Montiel|Concha Piquer|Marifé de Triana
+¿Qué cantante interpretaba El porompompero?|Manolo Escobar|Antonio Molina|Rafael Farina|Miguel de Molina
+¿Qué vehículo español de los años 60 tenía un pequeño motor trasero?|SEAT 600|Renault 4|Citroën 2CV|SEAT 124
+¿Qué se empleaba para escribir sobre una pizarra?|Tiza|Aceite|Carbón de motor|Harina`));
+trueFalse.push(...[['La llave inglesa tiene una boca ajustable.',true],['El alternador carga la batería del coche.',true],['El escape sirve para guardar agua potable.',false],['Los amortiguadores ayudan a controlar las oscilaciones del vehículo.',true],['El tacómetro indica revoluciones.',true],['Un filtro de aire sirve para pintar.',false],['Los alicates sirven para sujetar piezas pequeñas.',true],['El taladro sirve para hacer agujeros.',true],['El limpiaparabrisas limpia el cristal delantero.',true],['Los trenes circulan normalmente por carreteras.',false],['Cáceres es una ciudad de Extremadura.',true],['La Sagrada Familia está en Barcelona.',true],['El Ebro pasa por Zaragoza.',true],['El Tajo pasa por Toledo.',true],['La Torre de Hércules está en A Coruña.',true],['Alicante está junto al mar Cantábrico.',false],['El cobre conduce electricidad.',true],['Un zapatero repara zapatos.',true],['El herrero trabaja el hierro.',true],['Un barómetro mide la presión atmosférica.',true],['Las peras crecen en los olivos.',false],['Las nueces crecen en los nogales.',true],['La paloma es un símbolo de paz.',true],['El aceite de oliva se obtiene de las aceitunas.',true],['La trompeta se toca soplando.',true],['El violín es un instrumento de cuerda.',true],['Las raíces absorben agua del suelo.',true],['El Sol gira alrededor de la Tierra una vez al día.',false],['Febrero puede tener 29 días.',true],['Una docena tiene diez unidades.',false]].map(([q,c])=>({q,a:['Verdadero','Falso'],c:c?'Verdadero':'Falso'})));
 const wheelPool=[...new Set(proverbs.map(q=>(q.q.replace(/…/g,'')+' '+q.c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z ]/g,'').replace(/ +/g,' ').trim()))];
 function freshPool(pool,id,n){let seen=[];try{seen=JSON.parse(localStorage.getItem('juan-seen-'+id)||'[]')}catch{};let available=shuffle(pool.filter(q=>!seen.includes(q.q)));if(available.length<n){available.push(...shuffle(pool.filter(q=>seen.includes(q.q))));seen=[]}let chosen=available.slice(0,n);try{localStorage.setItem('juan-seen-'+id,JSON.stringify([...seen,...chosen.map(q=>q.q)]))}catch{};return chosen}
-function start(id,fresh=false){stopVoice();audio.pause();screen=id;state={};if(!fresh&&games.some(g=>g[0]===id)){try{let saved=JSON.parse(localStorage.getItem('juan-save-'+id)||'null');if(saved){actions=[];render(title(games.find(g=>g[0]===id)[1])+`<h2>¿Continuamos la partida?</h2><div class="row">${button('Continuar',()=>{state=saved;({rosco,boxes,wheel,bingo,higher,domino,solitaire:sol}[id]||quiz)(true)},'good')}${button('Nueva partida',()=>start(id,true))}</div>`);return}}catch{}}if(id==='rosco'){state={pool:defs.map((q,i)=>freshPool([q,extraDefs[i]],'rosco-'+i,1)[0]),marks:defs.map(()=>''),i:0,round:1,answer:null};rosco(true)}else if(['million','proverb','memory','tf','price'].includes(id)){let pool={million:general,rosco:defs,proverb:proverbs,memory:memories,tf:trueFalse,price:prices}[id];state={pool:id==='rosco'?[...pool]:freshPool(pool,id,10),i:0,correct:0,wrong:[],answer:null};quiz(true)}else if(id==='boxes'){state={values:shuffle([1,5,10,50,100,250,500,1000,5000,10000,50000,100000]),own:-1,opened:[],offer:null,msg:'Elige tu caja.'};boxes(true)}else if(id==='wheel'){state={phrase:freshPool(wheelPool.map(q=>({q})),'wheel',1)[0].q,letters:[],money:0,spin:0,msg:'Gira la ruleta.'};wheel(true)}else if(id==='bingo'){initBingo()}else if(id==='higher'){state={deck:shuffle(Array.from({length:40},(_,i)=>({v:i%10+1,s:['Oros','Copas','Espadas','Bastos'][Math.floor(i/10)]}))),n:0,correct:0,msg:'¿Mayor o menor?',two:true};higher(true)}else if(id==='domino'){initDomino()}else if(id==='solitaire'){initSol()}else if(id==='music'){actions=[];render(title('Mi música')+'<h2>Cargando canciones…</h2>');loadMusic()}else if(id==='settings'){settings();loadMusic()}}
+function start(id,fresh=false){stopVoice();audio.pause();screen=id;state={};if(!fresh&&games.some(g=>g[0]===id)){try{let saved=JSON.parse(localStorage.getItem('juan-save-'+id)||'null');if(saved){actions=[];render(title(games.find(g=>g[0]===id)[1])+`<h2>¿Continuamos la partida?</h2><div class="row">${button('Continuar',()=>{state=saved;({rosco,boxes,wheel,bingo,higher,domino,solitaire:sol}[id]||quiz)(true)},'good')}${button('Nueva partida',()=>start(id,true))}</div>`);return}}catch{}}if(id==='rosco'){state={pool:defs.map((q,i)=>freshPool([q,extraDefs[i],newRosco[i]],'rosco-'+i,1)[0]),marks:defs.map(()=>''),i:0,round:1,answer:null};rosco(true)}else if(['million','proverb','memory','tf','price'].includes(id)){let pool={million:general,rosco:defs,proverb:proverbs,memory:memories,tf:trueFalse,price:prices}[id];state={pool:id==='rosco'?[...pool]:freshPool(pool,id,10),i:0,correct:0,wrong:[],answer:null};quiz(true)}else if(id==='boxes'){state={values:shuffle([1,5,10,50,100,250,500,1000,5000,10000,50000,100000]),own:-1,opened:[],offer:null,msg:'Elige tu caja.'};boxes(true)}else if(id==='wheel'){state={phrase:freshPool(wheelPool.map(q=>({q})),'wheel',1)[0].q,letters:[],money:0,spin:0,msg:'Gira la ruleta.'};wheel(true)}else if(id==='bingo'){initBingo()}else if(id==='higher'){state={deck:shuffle(Array.from({length:40},(_,i)=>({v:i%10+1,s:['Oros','Copas','Espadas','Bastos'][Math.floor(i/10)]}))),n:0,correct:0,msg:'¿Mayor o menor?',two:true};higher(true)}else if(id==='domino'){initDomino()}else if(id==='solitaire'){initSol()}else if(id==='music'){actions=[];render(title('Mi música')+'<h2>Cargando canciones…</h2>');loadMusic()}else if(id==='settings'){settings();loadMusic()}}
 function finish(t,sub,id){actions=[];render(title(t)+`<div style="padding:30px"><h2>¡Muy bien, Juan!</h2><p class="large">${esc(sub)}</p></div><div class="row">${button('Otra partida',()=>start(id,true),'good')}${button('Volver al inicio',home)}</div>`);say('Muy bien, Juan. '+sub);try{localStorage.removeItem('juan-save-'+id)}catch{}}
 function rosco(read=false){let s=state;actions=[];const counts=k=>s.marks.filter(x=>x===k).length;const letters=Array.from('ABCDEFGHIJKLMNÑOPQRSTUVWXYZ');const strip=()=>`<div class="rosco-line" aria-label="Estado de las letras">${letters.map((l,i)=>`<span class="rosco-letter ${s.marks[i]} ${s.i===i&&!s.finished?'current':''}" aria-label="${l}: ${({'ok':'acertada','fail':'fallada','pass':'pasada'})[s.marks[i]]||'pendiente'}">${l}</span>`).join('')}</div><div class="rosco-legend"><span style="--dot:#548cff">Pendientes: ${counts('')}</span><span style="--dot:#51d47d">Aciertos: ${counts('ok')}</span><span style="--dot:#ff646e">Fallos: ${counts('fail')}</span><span style="--dot:#ffda4e">Pasadas: ${counts('pass')}</span></div>`;
 const next=()=>{s.answer=null;s.options=null;s.hint=false;let i=s.marks.findIndex((m,j)=>j>s.i&&m==='');if(i<0){i=s.marks.findIndex((m,j)=>j>s.i&&m==='pass'&&s.round>1)}if(i<0){if(counts('pass')){s.round++;i=s.marks.indexOf('pass')}else{s.finished=true;rosco(true);return}}s.i=i;rosco(true)};
