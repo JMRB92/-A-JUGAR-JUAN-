@@ -1,0 +1,23 @@
+name: Validar música privada offline
+on:
+  push:
+    paths:
+      - .github/workflows/music-private.yml
+      - tests/music-private.cjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8080 >/tmp/juan.log 2>&1 &
+          node tests/music-private.cjs
