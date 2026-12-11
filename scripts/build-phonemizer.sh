@@ -28,8 +28,9 @@ cd emsdk
 ./emsdk install "$EMSDK"
 ./emsdk activate "$EMSDK"
 source ./emsdk_env.sh
-TOOLCHAIN_FILE="$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
-sed -i -E 's/int\s+(iswalnum|iswalpha|iswblank|iswcntrl|iswgraph|iswlower|iswprint|iswpunct|iswspace|iswxdigit)\(wint_t\)/\/\/\0/g' ./upstream/emscripten/cache/sysroot/include/wchar.h
+TOOLCHAIN_FILE="$WORK/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+sed -i -E 's/int\s+(iswalnum|iswalpha|iswblank|iswcntrl|iswgraph|iswlower|iswprint|iswpunct|iswspace|iswupper|iswxdigit)\(wint_t\)/\/\/\0/g' ./upstream/emscripten/cache/sysroot/include/wchar.h
+cp ./upstream/emscripten/cache/sysroot/include/wchar.h "$ROOT/voice/source/wchar-patched.h"
 cd "$WORK/piper"
 emmake cmake -Bbuild -DCMAKE_INSTALL_PREFIX=install -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_FILE" -DBUILD_TESTING=OFF -G "Unix Makefiles" -DCMAKE_CXX_FLAGS="-O3 -s INVOKE_RUN=0 -s MODULARIZE=1 -s EXPORT_NAME='createPiperPhonemize' -s EXPORTED_FUNCTIONS='[_main]' -s EXPORTED_RUNTIME_METHODS='[callMain, FS]' --preload-file $WORK/espeak/espeak-ng-data@/espeak-ng-data"
 # The upstream recipe requires these two fixes when cross-compiling.
