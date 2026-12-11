@@ -1,0 +1,61 @@
+name: Validar Piper offline
+on:
+  push:
+    paths:
+      - .github/workflows/piper.yml
+      - voice/worker.js
+      - voice/client.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Descargar versiones fijadas para validación
+        run: |
+          mkdir -p voice/assets /tmp/piper-pack /tmp/ort-pack
+          npm pack @diffusionstudio/piper-wasm@1.0.0 --pack-destination /tmp/piper-pack
+          tar -xf /tmp/piper-pack/*.tgz -C /tmp/piper-pack
+          cp /tmp/piper-pack/package/build/piper_phonemize.{js,wasm,data} voice/assets/
+          npm pack onnxruntime-web@1.17.3 --pack-destination /tmp/ort-pack
+          tar -xf /tmp/ort-pack/*.tgz -C /tmp/ort-pack
+          cp /tmp/ort-pack/package/dist/ort.wasm.min.js /tmp/ort-pack/package/dist/ort-wasm*.wasm voice/assets/
+          BASE=https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/es/es_ES/sharvard/medium
+          curl -fL --retry 3 "$BASE/es_ES-sharvard-medium.onnx" -o voice/assets/voice.onnx
+          curl -fL --retry 3 "$BASE/es_ES-sharvard-medium.onnx.json" -o voice/assets/voice.onnx.json
+          curl -fL --retry 3 "$BASE/MODEL_CARD" -o voice/assets/MODEL_CARD
+          python3 - <<'PY'
+          import json,pathlib,hashlib
+          p=pathlib.Path('voice/assets')
+          c=json.loads((p/'voice.onnx.json').read_text())
+          assert c['speaker_id_map']=={'M':0,'F':1}
+          assert c['num_speakers']==2
+          assert (p/'voice.onnx').stat().st_size>1000000
+          files=sorted(x.name for x in p.iterdir() if x.is_file())
+          (p/'inventory.json').write_text(json.dumps({'files':files,'sha256':{f:hashlib.sha256((p/f).read_bytes()).hexdigest() for f in files}}))
+          print((p/'MODEL_CARD').read_text())
+          PY
+          cat /tmp/piper-pack/package/package.json
+          cat /tmp/ort-pack/package/package.json
+      - name: Instalar Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Probar ambas voces en modo avión
+        run: |
+          python3 -m http.server 8080 > /tmp/juan-server.log 2>&1 &
+          node tests/piper-offline.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piper-validation
+          path: |
+            voice/assets/inventory.json
+            voice/assets/MODEL_CARD
+            piper-results.json
+          if-no-files-found: warn
