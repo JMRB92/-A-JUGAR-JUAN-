@@ -5,7 +5,7 @@ const crypto=require('node:crypto');
 const base='https://jmrb92.github.io/-A-JUGAR-JUAN-/';
 const inventory=JSON.parse(fs.readFileSync('voice/assets/inventory.json','utf8'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const result={files:[],voices:[],cache:'v1.17-piper'};
+const result={files:[],voices:[],cache:'v1.18-music'};
 const get=async path=>{const r=await fetch(base+path,{cache:'no-store',signal:AbortSignal.timeout(120000)});assert(r.ok,path+' HTTP '+r.status);return Buffer.from(await r.arrayBuffer())};
 (async()=>{
 try{
