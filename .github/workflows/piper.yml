@@ -5,9 +5,10 @@ on:
       - .github/workflows/piper.yml
       - voice/worker.js
       - voice/client.js
+      - scripts/build-phonemizer.sh
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -16,12 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Compilar fonemizador con fuentes fijadas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake autogen automake autoconf libtool pkg-config
+          bash scripts/build-phonemizer.sh
       - name: Descargar versiones fijadas para validación
         run: |
           mkdir -p voice/assets /tmp/piper-pack /tmp/ort-pack
-          npm pack @diffusionstudio/piper-wasm@1.0.0 --pack-destination /tmp/piper-pack
-          tar -xf /tmp/piper-pack/*.tgz -C /tmp/piper-pack
-          cp /tmp/piper-pack/package/build/piper_phonemize.{js,wasm,data} voice/assets/
           npm pack onnxruntime-web@1.17.3 --pack-destination /tmp/ort-pack
           tar -xf /tmp/ort-pack/*.tgz -C /tmp/ort-pack
           cp /tmp/ort-pack/package/dist/ort.wasm.min.js /tmp/ort-pack/package/dist/ort-wasm*.wasm voice/assets/
@@ -40,7 +43,9 @@ jobs:
           (p/'inventory.json').write_text(json.dumps({'files':files,'sha256':{f:hashlib.sha256((p/f).read_bytes()).hexdigest() for f in files}}))
           print((p/'MODEL_CARD').read_text())
           PY
-          cat /tmp/piper-pack/package/package.json
+          cp /tmp/ort-pack/package/LICENSE voice/source/ONNX-LICENSE.txt
+          cp /tmp/ort-pack/package/ThirdPartyNotices.txt voice/source/ONNX-ThirdPartyNotices.txt
+          cp voice/assets/MODEL_CARD voice/source/SHARVARD-MODEL-CARD.txt
           cat /tmp/ort-pack/package/package.json
       - name: Instalar Chromium
         run: |
@@ -50,6 +55,16 @@ jobs:
         run: |
           python3 -m http.server 8080 > /tmp/juan-server.log 2>&1 &
           node tests/piper-offline.cjs
+      - name: Publicar recursos solo tras prueba satisfactoria
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice/assets voice/source
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publicar motor offline probado y fuentes correspondientes"
+          git pull --rebase origin main
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         if: always()
         with:
