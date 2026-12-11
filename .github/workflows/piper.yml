@@ -43,8 +43,16 @@ jobs:
           (p/'inventory.json').write_text(json.dumps({'files':files,'sha256':{f:hashlib.sha256((p/f).read_bytes()).hexdigest() for f in files}}))
           print((p/'MODEL_CARD').read_text())
           PY
-          cp /tmp/ort-pack/package/LICENSE voice/source/ONNX-LICENSE.txt
-          cp /tmp/ort-pack/package/ThirdPartyNotices.txt voice/source/ONNX-ThirdPartyNotices.txt
+          # Use the exact release's source license and notices, not assumed npm paths.
+          ORT=https://raw.githubusercontent.com/microsoft/onnxruntime/v1.17.3
+          curl -fL --retry 3 "$ORT/LICENSE" -o voice/source/ONNX-LICENSE.txt
+          curl -fL --retry 3 "$ORT/ThirdPartyNotices.txt" -o voice/source/ONNX-ThirdPartyNotices.txt
+          grep -q 'MIT License' voice/source/ONNX-LICENSE.txt
+          test -s voice/source/ONNX-ThirdPartyNotices.txt
+          test -s voice/source/GPL-3.0.txt
+          test -s voice/source/piper-phonemize.tar.gz
+          test -s voice/source/espeak-ng.tar.gz
+          grep -qi 'creativecommons.org/licenses/by/3.0' voice/assets/MODEL_CARD
           cp voice/assets/MODEL_CARD voice/source/SHARVARD-MODEL-CARD.txt
           cat /tmp/ort-pack/package/package.json
       - name: Instalar Chromium
@@ -63,8 +71,12 @@ jobs:
           git add voice/assets voice/source
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publicar motor offline probado y fuentes correspondientes"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
