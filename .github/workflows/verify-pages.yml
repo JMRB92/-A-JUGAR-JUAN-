@@ -1,4 +1,4 @@
-name: Verificar publicación y voz offline
+name: Verificar interfaz y voz offline
 on:
   push:
     paths:
