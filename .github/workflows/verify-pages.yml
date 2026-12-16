@@ -4,7 +4,9 @@ on:
     paths:
       - .github/workflows/verify-pages.yml
       - sw.js
+      - index.html
       - tests/verify-pages.cjs
+      - tests/layout-offline.cjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
       - run: |
           npm install --no-save --package-lock=false playwright@1.51.1
           npx playwright install --with-deps chromium
+      - name: Validar interfaz sin scroll y banca modal en modo avión
+        run: node tests/layout-offline.cjs
       - name: Validar recursos públicos y síntesis sin red
         run: node tests/verify-pages.cjs
       - uses: actions/upload-artifact@v4
