@@ -21,4 +21,12 @@ await page.getByRole('button',{name:/Solitario/}).click();
 const emptyBases=await page.locator('.sol-foundations button').filter({hasText:/Base/}).count();
 if(emptyBases!==4)throw Error('Las cuatro bases del solitario deben mostrarse vacías; encontradas: '+emptyBases);
 await page.getByRole('button',{name:/Inicio/}).click();
+// Una pulsación mantenida debe activar el botón una sola vez, sin exigir un toque rápido.
+const longPress=async(locator)=>{const box=await locator.boundingBox();if(!box)throw Error('No se encuentra el botón para pulsación larga');await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.waitForTimeout(800);await page.mouse.up()};
+await longPress(page.getByRole('button',{name:/Inicio/}));
+if(!(await page.locator('body').innerText()).includes('¿A qué jugamos hoy?'))throw Error('La pulsación larga no vuelve al menú');
+await longPress(page.getByRole('button',{name:/Mayor o menor/}));
+if(!(await page.locator('body').innerText()).includes('Ronda 1 de 10'))throw Error('La pulsación larga no inicia el juego directamente');
+await longPress(page.getByRole('button',{name:/Inicio/}));
+if(!(await page.locator('body').innerText()).includes('¿A qué jugamos hoy?'))throw Error('La pulsación larga no activa Inicio desde el juego');
 await context.setOffline(true);await page.reload();await page.waitForSelector('h1');d=await dimensions();if(d.width>d.innerWidth+1||d.height>d.innerHeight+1)throw Error('La interfaz offline necesita desplazamiento: '+JSON.stringify(d));const offline=await page.evaluate(async()=>({controller:!!navigator.serviceWorker.controller,cache:(await caches.keys()).filter(x=>x.includes('v1.21-pantalla-offline'))}));if(!offline.controller||!offline.cache.length)throw Error('No se conserva la caché offline: '+JSON.stringify(offline));console.log(JSON.stringify({success:true,menu:d,bankModal:true,offline},null,2));await browser.close();server.close()}catch(e){if(browser)await browser.close();server.close();console.error(e);process.exit(1)}})();
