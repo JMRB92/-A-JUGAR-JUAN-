@@ -22,7 +22,13 @@ const emptyBases=await page.locator('.sol-foundations button').filter({hasText:/
 if(emptyBases!==4)throw Error('Las cuatro bases del solitario deben mostrarse vacías; encontradas: '+emptyBases);
 await page.getByRole('button',{name:/Inicio/}).click();
 // Una pulsación mantenida debe activar el botón una sola vez, sin exigir un toque rápido.
-const longPress=async(locator)=>{const box=await locator.boundingBox();if(!box)throw Error('No se encuentra el botón para pulsación larga');await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.waitForTimeout(800);await page.mouse.up()};
+const longPress=async(locator,duration=800)=>{const box=await locator.boundingBox();if(!box)throw Error('No se encuentra el botón para pulsación larga');await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.waitForTimeout(duration);await page.mouse.up()};
+// Mantener el dedo más de 1,5 s no debe ejecutar dos veces una acción.
+await page.evaluate(()=>{window.__longPressCount=0;const b=document.createElement('button');b.textContent='Prueba de pulsación larga';b.dataset.action=String(actions.push(()=>window.__longPressCount++)-1);document.querySelector('main').append(b)});
+await longPress(page.getByRole('button',{name:'Prueba de pulsación larga'}),1900);
+const longPressCount=await page.evaluate(()=>window.__longPressCount);
+if(longPressCount!==1)throw Error('Una pulsación larga de 1,9 s ejecutó la acción '+longPressCount+' veces');
+await page.getByRole('button',{name:'Prueba de pulsación larga'}).evaluate(b=>b.remove());
 await longPress(page.getByRole('button',{name:/Mayor o menor/}));
 if(!(await page.locator('body').innerText()).includes('Ronda 1 de 10'))throw Error('La pulsación larga no inicia el juego directamente');
 await longPress(page.getByRole('button',{name:/Inicio/}));
