@@ -51,7 +51,7 @@ function stopVoice(){speechAttempt++;window.JuanPiper?.stop();try{window.JuanVoi
 let longPressTimer=null,longPressButton=null,longPressHandled=null,longPressPoint=null;
 function clearLongPress(){if(longPressTimer)clearTimeout(longPressTimer);longPressTimer=null;longPressButton=null;longPressPoint=null}
 function runButton(b){if(!b||b.disabled)return;let f=actions[+b.dataset.action];if(f)f()}
-A.addEventListener('pointerdown',e=>{let b=e.target.closest('button[data-action]');if(!b||b.disabled||!e.isPrimary)return;clearLongPress();longPressButton=b;longPressPoint={x:e.clientX,y:e.clientY};longPressTimer=setTimeout(()=>{if(longPressButton===b&&b.isConnected&&!b.disabled){longPressHandled=b;runButton(b);setTimeout(()=>{}},650)});
+A.addEventListener('pointerdown',e=>{let b=e.target.closest('button[data-action]');if(!b||b.disabled||!e.isPrimary)return;clearLongPress();longPressButton=b;longPressPoint={x:e.clientX,y:e.clientY};longPressTimer=setTimeout(()=>{if(longPressButton===b&&b.isConnected&&!b.disabled){longPressHandled=b;runButton(b)}},650)});
 A.addEventListener('pointerup',clearLongPress);
 A.addEventListener('pointercancel',clearLongPress);
 A.addEventListener('pointermove',e=>{if(longPressPoint&&Math.hypot(e.clientX-longPressPoint.x,e.clientY-longPressPoint.y)>24)clearLongPress()});
