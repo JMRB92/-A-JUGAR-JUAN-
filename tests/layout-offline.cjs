@@ -23,8 +23,6 @@ if(emptyBases!==4)throw Error('Las cuatro bases del solitario deben mostrarse va
 await page.getByRole('button',{name:/Inicio/}).click();
 // Una pulsación mantenida debe activar el botón una sola vez, sin exigir un toque rápido.
 const longPress=async(locator)=>{const box=await locator.boundingBox();if(!box)throw Error('No se encuentra el botón para pulsación larga');await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.waitForTimeout(800);await page.mouse.up()};
-await longPress(page.getByRole('button',{name:/Inicio/}));
-if(!(await page.locator('body').innerText()).includes('¿A qué jugamos hoy?'))throw Error('La pulsación larga no vuelve al menú');
 await longPress(page.getByRole('button',{name:/Mayor o menor/}));
 if(!(await page.locator('body').innerText()).includes('Ronda 1 de 10'))throw Error('La pulsación larga no inicia el juego directamente');
 await longPress(page.getByRole('button',{name:/Inicio/}));
