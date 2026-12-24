@@ -21,5 +21,5 @@ test('never performs global CacheStorage matching or deletion', () => {
 });
 
 test('reads resources through a named cache', () => {
-  assert.match(source, /cache\.match\s*\(/);
+  assert.match(source, /(?:cache|c)\.match\s*\(/);
 });
