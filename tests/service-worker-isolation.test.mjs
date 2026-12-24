@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-const cacheName = source.match(/const CACHE\s*=\s*['"]([^'"]+)['"]/)?.[1];
+const cacheName = source.match(/const PREFIX=['"]([^'"]+)['"]/)?.[1];
 
 test('checks the registered application scope before intercepting requests', () => {
   assert.match(source, /self\.registration\.scope/);
